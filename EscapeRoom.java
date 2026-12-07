@@ -67,8 +67,26 @@ public class EscapeRoom
     {
       /* TODO: get all the commands working */
 	  /* Your code here */
-    
-      
+    	//Get the input from the user 
+		System.out.println("Enter command: ");
+		String input = in.nextLine().toLowerCase().trim();
+
+    //	Reset movement deltas for this turn
+     	px = 0;
+     	py = 0;
+    //Task 1: Basic movement (by S.B)
+      	if (input.equals("right") || input.equals("r")){
+        	px = m;
+        	score += game.movePlayer(px,py);
+      	else if (input.equals("left") || input.equals("l")){
+        	px = -m;
+        	score += game.movePlayer(px,py);
+      	else if (input.equals("up") || input.equals("u")){
+        	py = m;
+        	score += game.movePlayer(px,py);
+      	else if (input.equals("down") || input.equals("d")){
+        	py = -m;
+        	score += game.movePlayer(px,py);
     }
 
   
