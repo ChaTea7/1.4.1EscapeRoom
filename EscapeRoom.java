@@ -78,15 +78,25 @@ public class EscapeRoom
       	if (input.equals("right") || input.equals("r")){
         	px = m;
         	score += game.movePlayer(px,py);
+		)
       	else if (input.equals("left") || input.equals("l")){
         	px = -m;
         	score += game.movePlayer(px,py);
+		)
       	else if (input.equals("up") || input.equals("u")){
         	py = m;
         	score += game.movePlayer(px,py);
+		)
       	else if (input.equals("down") || input.equals("d")){
         	py = -m;
         	score += game.movePlayer(px,py);
+		)
+		//Task 2: Jump Movement (by C.R)
+			
+		//Task 3: Pick up Prize (by S.B)
+      	else if (input.equals("pickup") || input.equals("p")){
+        	score += game.pickupPrize();
+      	}	
     }
 
   
