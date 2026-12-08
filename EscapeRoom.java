@@ -91,7 +91,20 @@ public class EscapeRoom
         	py = -m;
         	score += game.movePlayer(px,py);
 		)
+			
 		//Task 2: Jump Movement (by C.R)
+			else if (input.equals("jump") || input.equals("jump right") || input.equals("jr")) {
+  score += game.movePlayer(2 * m, 0);
+}
+			else if (input.equals("jumpleft") || input.equals("jump left") || input.equals("jl")) {
+  score += game.movePlayer(-2 * m, 0);
+}
+			else if (input.equals("jumpup") || input.equals("jump up") || input.equals("ju")) {
+  score += game.movePlayer(0, -2 * m);
+}
+			else if (input.equals("jumpdown") || input.equals("jump down") || input.equals("jd")) {
+  score += game.movePlayer(0, 2 * m);
+}
 			
 		//Task 3: Pick up Prize (by S.B)
       	else if (input.equals("pickup") || input.equals("p")){
