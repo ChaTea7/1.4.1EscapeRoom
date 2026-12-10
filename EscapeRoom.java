@@ -59,8 +59,8 @@ public class EscapeRoom
     Scanner in = new Scanner(System.in);
     String[] validCommands = { "right", "left", "up", "down", "r", "l", "u", "d",
     "jump", "jr", "jumpleft", "jl", "jumpup", "ju", "jumpdown", "jd",
-    "pickup", "p", "quit", "q", "replay", "help", "?"};
-  
+    "springtrap", "pickup", "p", "quit", "q", "replay", "help", "?"};
+	  
     // set up game
     boolean play = true;
     while (play)
@@ -110,9 +110,16 @@ public class EscapeRoom
       	else if (input.equals("pickup") || input.equals("p")){
         	score += game.pickupPrize();
       	}	
+		else if (input.equals("springtrap")) {
+  if (game.isTrap(0, 0)) {
+    score += game.springTrap(0, 0);
+  } else {
+    System.out.println("No trap here.");
+    score -= 5;
+  }
+}
     }
 
-  
 
     score += game.endGame();
 
