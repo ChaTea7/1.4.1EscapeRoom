@@ -202,8 +202,8 @@ public class GameGUI extends JComponent
    */
   public boolean isTrap(int newx, int newy)
   {
-    double px = playerLoc.getX() + newx;
-    double py = playerLoc.getY() + newy;
+        double px = x + newx;
+        double py = y + newy;
 
 
     for (Rectangle r: traps)
@@ -236,8 +236,8 @@ public class GameGUI extends JComponent
    */
   public int springTrap(int newx, int newy)
   {
-    double px = playerLoc.getX() + newx;
-    double py = playerLoc.getY() + newy;
+      double px = x + newx;
+      double py = y + newy;
 
     // check all traps, some of which may be already sprung
     for (Rectangle r: traps)
