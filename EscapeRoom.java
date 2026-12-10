@@ -60,7 +60,7 @@ public class EscapeRoom
     String[] validCommands = { "right", "left", "up", "down", "r", "l", "u", "d",
     "jump", "jr", "jumpleft", "jl", "jumpup", "ju", "jumpdown", "jd",
     "jump right", "jump left", "jump up", "jump down", "springtrap", "pickup", "p", 
-	"quit", "q", "replay", "help", "?"};
+	  "quit", "q", "replay", "help", "?"};
 	  
     // set up game
     boolean play = true;
@@ -69,8 +69,8 @@ public class EscapeRoom
       /* TODO: get all the commands working */
 	  /* Your code here */
     	//Get the input from the user 
-		System.out.println("Enter command: ");
-		String input = UserInput.getValidInput(validCommands); //make all the responses uniform and checks valid input
+		  System.out.println("Enter command: ");
+		  String input = UserInput.getValidInput(validCommands); //make all the responses uniform and checks valid input
 	
     	// Reset movement changes for this turn
      	px = 0;
@@ -79,73 +79,74 @@ public class EscapeRoom
 		// Task 1: Basic movement (by S.B)
 		// px controls sideways movement, py controls up and down movement
 		//de morgan's law is used to make sure all commands are considered and score/player movement is updated accordingly
-      	if (input.equals("right") || input.equals("r")){
-        	px = m;
-        	score += game.movePlayer(px,py);
-		}
-      	else if (input.equals("left") || input.equals("l")){
-        	px = -m;
-        	score += game.movePlayer(px,py);
-		}
-      	else if (input.equals("up") || input.equals("u")){
-        	py = -m;
-        	score += game.movePlayer(px,py);
-		}
-      	else if (input.equals("down") || input.equals("d")){
-        	py = m;
-        	score += game.movePlayer(px,py);
-		}
+      if (input.equals("right") || input.equals("r")){
+      	px = m;
+      	score += game.movePlayer(px,py);
+		  }
+      else if (input.equals("left") || input.equals("l")){
+      	px = -m;
+       	score += game.movePlayer(px,py);
+		  }
+      else if (input.equals("up") || input.equals("u")){
+       	py = -m;
+       	score += game.movePlayer(px,py);
+		  }
+      else if (input.equals("down") || input.equals("d")){
+       	py = m;
+       	score += game.movePlayer(px,py);
+		  }
 			
 		//Task 2: Jump Movement (by C.R)
 		// similar to task 1 but the m value is multiplied by 2 for each movement 
-		else if (input.equals("jump") || input.equals("jump right") || input.equals("jr")) {
+		  else if (input.equals("jump") || input.equals("jump right") || input.equals("jr")) {
   			score += game.movePlayer(2 * m, 0);
-		}
-		else if (input.equals("jumpleft") || input.equals("jump left") || input.equals("jl")) {
- 			score += game.movePlayer(-2 * m, 0);
-		}
-		else if (input.equals("jumpup") || input.equals("jump up") || input.equals("ju")) {
-  			score += game.movePlayer(0, -2 * m);
-		}
-		else if (input.equals("jumpdown") || input.equals("jump down") || input.equals("jd")) {
-  			score += game.movePlayer(0, 2 * m);
-		}
+		  }
+		  else if (input.equals("jumpleft") || input.equals("jump left") || input.equals("jl")) {
+ 			  score += game.movePlayer(-2 * m, 0);
+		  }
+      else if (input.equals("jumpup") || input.equals("jump up") || input.equals("ju")) {
+          score += game.movePlayer(0, -2 * m);
+      }
+      else if (input.equals("jumpdown") || input.equals("jump down") || input.equals("jd")) {
+          score += game.movePlayer(0, 2 * m);
+      }
 			
 		//Task 3: Pick up Prize (by S.B)
 		//using de morgans, the prize is picked up 
-      	else if (input.equals("pickup") || input.equals("p")){
+      else if (input.equals("pickup") || input.equals("p")){
         	score += game.pickupPrize();
-      	}	
+      }	
 
 		//Task 4: Trap (by C.R)
 		// checks if the game has a trap (if so, will create appropriate animation)
-		else if (game.isTrap(0, 0)) {
-			score += game.springTrap(0, 0);
-		} 
-		else if {
-    		System.out.println("No trap here.");
-    		score += 5; // adds points if there is no trap present
-  		}
-		
-		//Task 5: Replay and Quit (by S.B.)
-      	else if (input.equals("replay") || input.equals("r")){
-        	System.out.println("Current score: " + score);
-        	System.out.println("Current step count: " + px + py); 
-        	score = 0;
-      		)
+		  else if (game.isTrap(0, 0)) {
+			  score += game.springTrap(0, 0);
+		  } 
       
-      	else if (input.equals("quit") || input.equals("q")){
-        	break; 
-      	}
+      else if {
+          System.out.println("No trap here.");
+          score += 5; // adds points if there is no trap present
+      }
+    
+		//Task 5: Replay and Quit (by S.B.)
+      else if (input.equals("replay") || input.equals("r")){
+      	System.out.println("Current score: " + score);
+      	System.out.println("Current step count: " + px + py); 
+      	score = 0;
+      }
+      
+      else if (input.equals("quit") || input.equals("q")){
+      	break; 
+      }
 
 		//Task 6: Help (by C.R.)	
-		else if (input.equals("help") || input.equals("?")) {
+		  else if (input.equals("help") || input.equals("?")) {
   			System.out.println("Commands:");
   			for (int i = 0; i < validCommands.length; i++) {
     			System.out.println(validCommands[i]); //prints out all the commands in the list of the validCommands
-  			}	
-		}
-}
+  		  }	
+		  }
+    }
 
 
     score += game.endGame();
