@@ -71,7 +71,8 @@ public class EscapeRoom
     	//Get the input from the user 
 		System.out.println("Enter command: ");
 		String input = in.nextLine().toLowerCase().trim();
-	//Task 7: Invalid Input 
+	
+		//Task 7: Invalid Input 
     	boolean isValid = false;
       	for (String cmd : validCommands){
         	if (input.equals(cmd)){
@@ -85,55 +86,56 @@ public class EscapeRoom
         	continue;
       	}
 		
-    //	Reset movement deltas for this turn
+    	// Reset movement changes for this turn
      	px = 0;
      	py = 0;
-    //Task 1: Basic movement (by S.B)
+    	
+		// Task 1: Basic movement (by S.B)
       	if (input.equals("right") || input.equals("r")){
         	px = m;
         	score += game.movePlayer(px,py);
-		)
+		}
       	else if (input.equals("left") || input.equals("l")){
         	px = -m;
         	score += game.movePlayer(px,py);
-		)
+		}
       	else if (input.equals("up") || input.equals("u")){
-        	py = m;
-        	score += game.movePlayer(px,py);
-		)
-      	else if (input.equals("down") || input.equals("d")){
         	py = -m;
         	score += game.movePlayer(px,py);
-		)
+		}
+      	else if (input.equals("down") || input.equals("d")){
+        	py = m;
+        	score += game.movePlayer(px,py);
+		}
 			
 		//Task 2: Jump Movement (by C.R)
-			else if (input.equals("jump") || input.equals("jump right") || input.equals("jr")) {
-  score += game.movePlayer(2 * m, 0);
-}
-			else if (input.equals("jumpleft") || input.equals("jump left") || input.equals("jl")) {
-  score += game.movePlayer(-2 * m, 0);
-}
-			else if (input.equals("jumpup") || input.equals("jump up") || input.equals("ju")) {
-  score += game.movePlayer(0, -2 * m);
-}
-			else if (input.equals("jumpdown") || input.equals("jump down") || input.equals("jd")) {
-  score += game.movePlayer(0, 2 * m);
-}
+		else if (input.equals("jump") || input.equals("jump right") || input.equals("jr")) {
+  			score += game.movePlayer(2 * m, 0);
+		}
+		else if (input.equals("jumpleft") || input.equals("jump left") || input.equals("jl")) {
+ 			score += game.movePlayer(-2 * m, 0);
+		}
+		else if (input.equals("jumpup") || input.equals("jump up") || input.equals("ju")) {
+  			score += game.movePlayer(0, -2 * m);
+		}
+		else if (input.equals("jumpdown") || input.equals("jump down") || input.equals("jd")) {
+  			score += game.movePlayer(0, 2 * m);
+		}
 			
 		//Task 3: Pick up Prize (by S.B)
       	else if (input.equals("pickup") || input.equals("p")){
         	score += game.pickupPrize();
       	}	
-		else if (input.equals("springtrap")) {
 
-		//Task 4: Trap 
-		if (game.isTrap(0, 0)) {
+		//Task 4: Trap (by C.R)
+		else if (game.isTrap(0, 0)) {
 			score += game.springTrap(0, 0);
 		} 
-		else {
+		else if {
     		System.out.println("No trap here.");
     		score -= 5;
   		}
+		
 		//Task 5: Replay and Quit (by S.B.)
       	else if (input.equals("replay") || input.equals("r")){
         	System.out.println("Current score: " + score);
@@ -144,7 +146,8 @@ public class EscapeRoom
       	else if (input.equals("quit") || input.equals("q")){
         	break; 
       	}
-	}
+
+		//Task 6: Help (by C.R.)	
 		else if (input.equals("help") || input.equals("?")) {
   			System.out.println("Commands:");
   			for (int i = 0; i < validCommands.length; i++) {
