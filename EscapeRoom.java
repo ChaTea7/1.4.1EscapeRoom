@@ -119,18 +119,20 @@ public class EscapeRoom
 
 		//Task 4: Trap (by C.R)
 		// checks if the game has a trap (if so, will create appropriate animation)
-		  
-	else if (input.equals("springtrap")) {
-  	if (game.isTrap(0, 0)) {
-    	score += game.springTrap(0, 0);
-  		} else {
-    	System.out.println("No trap here.");
-    	score -= 5;
-  	}
-	}
+		  else if (input.equals("springtrap")){
+        
+        if (game.isTrap(0,0)){
+          score += game.springTrap(0,0);
+        }
+        else {
+          System.out.println("No trap here.");
+          score -= 5;
+        }
+      
+      }
     
 		//Task 5: Replay and Quit (by S.B.)
-      else if (input.equals("replay") || input.equals("r")){
+      else if (input.equals("replay")){
       	System.out.println("Current score: " + score);
       	System.out.println("Current step count: " + px + py); 
       	score = 0;
@@ -143,10 +145,9 @@ public class EscapeRoom
 		//Task 6: Help (by C.R.)	
 		  else if (input.equals("help") || input.equals("?")) {
   			System.out.println("Commands:");
-  			for (int i = 0; i < validCommands.length; i++) {
-    			System.out.println(validCommands[i]); //prints out all the commands in the list of the validCommands
-  		  }	
-		  }
+  			System.out.println(validCommands); //prints out all the commands in the list of the validCommands
+  		  }
+      
     }
 
 
