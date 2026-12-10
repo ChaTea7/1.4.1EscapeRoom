@@ -119,14 +119,15 @@ public class EscapeRoom
 
 		//Task 4: Trap (by C.R)
 		// checks if the game has a trap (if so, will create appropriate animation)
-		  else if (game.isTrap(0, 0)) {
-			  score += game.springTrap(0, 0);
-		  } 
-      
-      else if {
-          System.out.println("No trap here.");
-          score += 5; // adds points if there is no trap present
-      }
+		  
+	else if (input.equals("springtrap")) {
+  	if (game.isTrap(0, 0)) {
+    	score += game.springTrap(0, 0);
+  		} else {
+    	System.out.println("No trap here.");
+    	score -= 5;
+  	}
+	}
     
 		//Task 5: Replay and Quit (by S.B.)
       else if (input.equals("replay") || input.equals("r")){
