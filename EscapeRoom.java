@@ -70,27 +70,15 @@ public class EscapeRoom
 	  /* Your code here */
     	//Get the input from the user 
 		System.out.println("Enter command: ");
-		String input = in.nextLine().toLowerCase().trim();
+		String input = UserInput.getValidInput(validCommands); //make all the responses uniform and checks valid input
 	
-		//Task 7: Invalid Input 
-    	boolean isValid = false;
-      	for (String cmd : validCommands){
-        	if (input.equals(cmd)){
-          		isValid = true;
-         	 	break;
-        	}
-      	}
-
-      	if (!isValid){
-       		System.out.println("Invalid command. Type 'help' or '?' for more information.");
-        	continue;
-      	}
-		
     	// Reset movement changes for this turn
      	px = 0;
      	py = 0;
     	
 		// Task 1: Basic movement (by S.B)
+		// px controls sideways movement, py controls up and down movement
+		//de morgan's law is used to make sure all commands are considered and score/player movement is updated accordingly
       	if (input.equals("right") || input.equals("r")){
         	px = m;
         	score += game.movePlayer(px,py);
@@ -109,6 +97,7 @@ public class EscapeRoom
 		}
 			
 		//Task 2: Jump Movement (by C.R)
+		// similar to task 1 but the m value is multiplied by 2 for each movement 
 		else if (input.equals("jump") || input.equals("jump right") || input.equals("jr")) {
   			score += game.movePlayer(2 * m, 0);
 		}
@@ -123,23 +112,25 @@ public class EscapeRoom
 		}
 			
 		//Task 3: Pick up Prize (by S.B)
+		//using de morgans, the prize is picked up 
       	else if (input.equals("pickup") || input.equals("p")){
         	score += game.pickupPrize();
       	}	
 
 		//Task 4: Trap (by C.R)
+		// checks if the game has a trap (if so, will create appropriate animation)
 		else if (game.isTrap(0, 0)) {
 			score += game.springTrap(0, 0);
 		} 
 		else if {
     		System.out.println("No trap here.");
-    		score -= 5;
+    		score += 5; // adds points if there is no trap present
   		}
 		
 		//Task 5: Replay and Quit (by S.B.)
       	else if (input.equals("replay") || input.equals("r")){
         	System.out.println("Current score: " + score);
-        	System.out.println("Current step count: " + px + py);
+        	System.out.println("Current step count: " + px + py); 
         	score = 0;
       		)
       
@@ -151,7 +142,7 @@ public class EscapeRoom
 		else if (input.equals("help") || input.equals("?")) {
   			System.out.println("Commands:");
   			for (int i = 0; i < validCommands.length; i++) {
-    			System.out.println(validCommands[i]);
+    			System.out.println(validCommands[i]); //prints out all the commands in the list of the validCommands
   			}	
 		}
 }
