@@ -71,7 +71,20 @@ public class EscapeRoom
     	//Get the input from the user 
 		System.out.println("Enter command: ");
 		String input = in.nextLine().toLowerCase().trim();
+	//Task 7: Invalid Input 
+    	boolean isValid = false;
+      	for (String cmd : validCommands){
+        	if (input.equals(cmd)){
+          		isValid = true;
+         	 	break;
+        	}
+      	}
 
+      	if (!isValid){
+       		System.out.println("Invalid command. Type 'help' or '?' for more information.");
+        	continue;
+      	}
+		
     //	Reset movement deltas for this turn
      	px = 0;
      	py = 0;
