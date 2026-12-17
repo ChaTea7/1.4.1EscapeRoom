@@ -78,7 +78,7 @@ public class EscapeRoom
     	
 		// Task 1: Basic movement (by S.B)
 		// px controls sideways movement, py controls up and down movement
-		//de morgan's law is used to make sure all commands are considered and score/player movement is updated accordingly
+		//Or is used to make sure all commands are considered and score/player movement is updated accordingly
       if (input.equals("right") || input.equals("r")){
       	px = m;
       	score += game.movePlayer(px,py);
@@ -112,7 +112,7 @@ public class EscapeRoom
       }
 			
 		//Task 3: Pick up Prize (by S.B)
-		//using de morgans, the prize is picked up 
+		//using or, the prize is picked up 
       else if (input.equals("pickup") || input.equals("p")){
         	score += game.pickupPrize();
       }	
@@ -134,7 +134,8 @@ public class EscapeRoom
 		//Task 5: Replay and Quit (by S.B.)
       else if (input.equals("replay")){
       	System.out.println("Current score: " + score);
-      	System.out.println("Current step count: " + px + py); 
+        score += game.replay();
+      	System.out.println("Current step count: " + game.getSteps()); 
       	score = 0;
       }
       
@@ -145,11 +146,13 @@ public class EscapeRoom
 		//Task 6: Help (by C.R.)	
 		  else if (input.equals("help") || input.equals("?")) {
   			System.out.println("Commands:");
-  			System.out.println(validCommands); //prints out all the commands in the list of the validCommands
-  		  }
+  			System.out.println("Commands:");
+        System.out.println("Move: right (r), left (l), up (u), down (d)");
+        System.out.println("Jump: jump (jr), jumpleft (jl), jumpup (ju), jumpdown (jd)");
+        System.out.println("Other: pickup (p), springtrap, replay, quit (q), help (?)");
+  		}
       
     }
-
 
     score += game.endGame();
 
