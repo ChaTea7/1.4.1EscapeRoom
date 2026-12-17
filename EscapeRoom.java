@@ -133,9 +133,9 @@ public class EscapeRoom
     
 		//Task 5: Replay and Quit (by S.B.)
       else if (input.equals("replay")){
-      	System.out.println("Current score: " + score);
+      	System.out.println("Current step count: " + game.getSteps());
         score += game.replay();
-      	System.out.println("Current step count: " + game.getSteps()); 
+      	System.out.println("Current score: " + score); 
       	score = 0;
       }
       
@@ -145,7 +145,6 @@ public class EscapeRoom
 
 		//Task 6: Help (by C.R.)	
 		  else if (input.equals("help") || input.equals("?")) {
-  			System.out.println("Commands:");
   			System.out.println("Commands:");
         System.out.println("Move: right (r), left (l), up (u), down (d)");
         System.out.println("Jump: jump (jr), jumpleft (jl), jumpup (ju), jumpdown (jd)");
